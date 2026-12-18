@@ -50,7 +50,9 @@ export const DI = {
 	swSubscriptionsRepository: Symbol('swSubscriptionsRepository'),
 	hashtagsRepository: Symbol('hashtagsRepository'),
 	abuseUserReportsRepository: Symbol('abuseUserReportsRepository'),
-	abuseReportNotificationRecipientRepository: Symbol('abuseReportNotificationRecipientRepository'),
+	abuseReportNotificationRecipientRepository: Symbol(
+		'abuseReportNotificationRecipientRepository',
+	),
 	registrationTicketsRepository: Symbol('registrationTicketsRepository'),
 	authSessionsRepository: Symbol('authSessionsRepository'),
 	accessTokensRepository: Symbol('accessTokensRepository'),
@@ -91,5 +93,8 @@ export const DI = {
 	bubbleGameRecordsRepository: Symbol('bubbleGameRecordsRepository'),
 	reversiGamesRepository: Symbol('reversiGamesRepository'),
 	noteDraftsRepository: Symbol('noteDraftsRepository'),
+
+	stationsRepository: Symbol('stationsRepository'),
+	stationFavoritesRepository: Symbol('stationFavoritesRepository'),
 	//#endregion
 };

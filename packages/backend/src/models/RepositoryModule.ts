@@ -84,6 +84,8 @@ import {
 	MiChatRoomMembership,
 	MiChatRoomInvitation,
 	MiChatApproval,
+	RakuStationBase,
+	RakuStationFavorite,
 } from './_.js';
 import type { Provider } from '@nestjs/common';
 import type { DataSource } from 'typeorm';
@@ -544,6 +546,18 @@ const $reversiGamesRepository: Provider = {
 	inject: [DI.db],
 };
 
+const $stationsRepository: Provider = {
+	provide: DI.stationsRepository,
+	useFactory: (db: DataSource) => db.getRepository(RakuStationBase).extend(miRepository as MiRepository<RakuStationBase>),
+	inject: [DI.db],
+};
+
+const $stationsFavoritesRepository: Provider = {
+	provide: DI.stationFavoritesRepository,
+	useFactory: (db: DataSource) => db.getRepository(RakuStationFavorite).extend(miRepository as MiRepository<RakuStationFavorite>),
+	inject: [DI.db],
+};
+
 @Module({
 	imports: [],
 	providers: [
@@ -623,6 +637,9 @@ const $reversiGamesRepository: Provider = {
 		$chatApprovalsRepository,
 		$bubbleGameRecordsRepository,
 		$reversiGamesRepository,
+
+		$stationsRepository,
+		$stationsFavoritesRepository,
 	],
 	exports: [
 		$usersRepository,
@@ -701,6 +718,9 @@ const $reversiGamesRepository: Provider = {
 		$chatApprovalsRepository,
 		$bubbleGameRecordsRepository,
 		$reversiGamesRepository,
+
+		$stationsRepository,
+		$stationsFavoritesRepository,
 	],
 })
 export class RepositoryModule {

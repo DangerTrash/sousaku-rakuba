@@ -127,11 +127,18 @@ export const navbarItemDef = reactive<{
 		icon: 'ti ti-device-tv',
 		to: '/channels',
 	},
+	stations: {
+		title: 'unko',
+		icon: 'ti ti-device-tv',
+		to: '/stations',
+	},
 	chat: {
 		title: i18n.ts.directMessage_short,
 		icon: 'ti ti-messages',
 		to: '/chat',
-		show: computed(() => $i != null && $i.policies.chatAvailability !== 'unavailable'),
+		show: computed(
+			() => $i != null && $i.policies.chatAvailability !== 'unavailable',
+		),
 		indicated: computed(() => $i != null && $i.hasUnreadChatMessages),
 	},
 	achievements: {
@@ -149,21 +156,27 @@ export const navbarItemDef = reactive<{
 		title: i18n.ts.switchUi,
 		icon: 'ti ti-devices',
 		action: (ev) => {
-			os.popupMenu([{
-				text: i18n.ts.default,
-				active: ui === 'default' || ui === null,
-				action: () => {
-					miLocalStorage.setItem('ui', 'default');
-					unisonReload();
-				},
-			}, {
-				text: i18n.ts.deck,
-				active: ui === 'deck',
-				action: () => {
-					miLocalStorage.setItem('ui', 'deck');
-					unisonReload();
-				},
-			}], ev.currentTarget ?? ev.target);
+			os.popupMenu(
+				[
+					{
+						text: i18n.ts.default,
+						active: ui === 'default' || ui === null,
+						action: () => {
+							miLocalStorage.setItem('ui', 'default');
+							unisonReload();
+						},
+					},
+					{
+						text: i18n.ts.deck,
+						active: ui === 'deck',
+						action: () => {
+							miLocalStorage.setItem('ui', 'deck');
+							unisonReload();
+						},
+					},
+				],
+				ev.currentTarget ?? ev.target,
+			);
 		},
 	},
 	about: {

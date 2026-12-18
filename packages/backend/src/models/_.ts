@@ -3,11 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import {
-	FindOneOptions,
-	ObjectLiteral,
-	Repository,
-} from 'typeorm';
+import { FindOneOptions, ObjectLiteral, Repository } from 'typeorm';
 import { MiAbuseReportNotificationRecipient } from '@/models/AbuseReportNotificationRecipient.js';
 import { MiAbuseUserReport } from '@/models/AbuseUserReport.js';
 import { MiAccessToken } from '@/models/AccessToken.js';
@@ -23,7 +19,7 @@ import { MiBubbleGameRecord } from '@/models/BubbleGameRecord.js';
 import { MiChannel } from '@/models/Channel.js';
 import { MiChannelFavorite } from '@/models/ChannelFavorite.js';
 import { MiChannelFollowing } from '@/models/ChannelFollowing.js';
-import { MiChannelMuting } from "@/models/ChannelMuting.js";
+import { MiChannelMuting } from '@/models/ChannelMuting.js';
 import { MiChatApproval } from '@/models/ChatApproval.js';
 import { MiChatMessage } from '@/models/ChatMessage.js';
 import { MiChatRoom } from '@/models/ChatRoom.js';
@@ -84,10 +80,18 @@ import { MiUserProfile } from '@/models/UserProfile.js';
 import { MiUserPublickey } from '@/models/UserPublickey.js';
 import { MiUserSecurityKey } from '@/models/UserSecurityKey.js';
 import { MiWebhook } from '@/models/Webhook.js';
+
+import { RakuStationBase } from '@/models/rakuba/Station.js';
+import { RakuStationFavorite } from '@/models/rakuba/StationFavorite.js';
+
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity.js';
 
 export interface MiRepository<T extends ObjectLiteral> {
-	insertOne(this: Repository<T> & MiRepository<T>, entity: QueryDeepPartialEntity<T>, findOptions?: Pick<FindOneOptions<T>, 'relations'>): Promise<T>;
+	insertOne(
+		this: Repository<T> & MiRepository<T>,
+		entity: QueryDeepPartialEntity<T>,
+		findOptions?: Pick<FindOneOptions<T>, 'relations'>,
+	): Promise<T>;
 }
 
 export const miRepository = {
@@ -102,7 +106,9 @@ export const miRepository = {
 		const runner = this.manager.dataSource.createQueryRunner('master');
 		let readFailed = false;
 		try {
-			return await runner.manager.getRepository(this.target).findOneOrFail(options);
+			return await runner.manager
+				.getRepository(this.target)
+				.findOneOrFail(options);
 		} catch (error) {
 			readFailed = true;
 			throw error;
@@ -197,83 +203,150 @@ export {
 	MiChatApproval,
 	MiBubbleGameRecord,
 	MiReversiGame,
+	RakuStationBase,
+	RakuStationFavorite,
 };
 
-export type AbuseUserReportsRepository = Repository<MiAbuseUserReport> & MiRepository<MiAbuseUserReport>;
+export type AbuseUserReportsRepository = Repository<MiAbuseUserReport> &
+	MiRepository<MiAbuseUserReport>;
 export type AbuseReportNotificationRecipientRepository =
-	Repository<MiAbuseReportNotificationRecipient>
-	& MiRepository<MiAbuseReportNotificationRecipient>;
-export type AccessTokensRepository = Repository<MiAccessToken> & MiRepository<MiAccessToken>;
+	Repository<MiAbuseReportNotificationRecipient> &
+		MiRepository<MiAbuseReportNotificationRecipient>;
+export type AccessTokensRepository = Repository<MiAccessToken> &
+	MiRepository<MiAccessToken>;
 export type AdsRepository = Repository<MiAd> & MiRepository<MiAd>;
-export type AnnouncementsRepository = Repository<MiAnnouncement> & MiRepository<MiAnnouncement>;
-export type AnnouncementReadsRepository = Repository<MiAnnouncementRead> & MiRepository<MiAnnouncementRead>;
-export type AntennasRepository = Repository<MiAntenna> & MiRepository<MiAntenna>;
+export type AnnouncementsRepository = Repository<MiAnnouncement> &
+	MiRepository<MiAnnouncement>;
+export type AnnouncementReadsRepository = Repository<MiAnnouncementRead> &
+	MiRepository<MiAnnouncementRead>;
+export type AntennasRepository = Repository<MiAntenna> &
+	MiRepository<MiAntenna>;
 export type AppsRepository = Repository<MiApp> & MiRepository<MiApp>;
-export type AvatarDecorationsRepository = Repository<MiAvatarDecoration> & MiRepository<MiAvatarDecoration>;
-export type AuthSessionsRepository = Repository<MiAuthSession> & MiRepository<MiAuthSession>;
-export type BlockingsRepository = Repository<MiBlocking> & MiRepository<MiBlocking>;
-export type ChannelFollowingsRepository = Repository<MiChannelFollowing> & MiRepository<MiChannelFollowing>;
-export type ChannelFavoritesRepository = Repository<MiChannelFavorite> & MiRepository<MiChannelFavorite>;
-export type ChannelMutingRepository = Repository<MiChannelMuting> & MiRepository<MiChannelMuting>;
+export type AvatarDecorationsRepository = Repository<MiAvatarDecoration> &
+	MiRepository<MiAvatarDecoration>;
+export type AuthSessionsRepository = Repository<MiAuthSession> &
+	MiRepository<MiAuthSession>;
+export type BlockingsRepository = Repository<MiBlocking> &
+	MiRepository<MiBlocking>;
+export type ChannelFollowingsRepository = Repository<MiChannelFollowing> &
+	MiRepository<MiChannelFollowing>;
+export type ChannelFavoritesRepository = Repository<MiChannelFavorite> &
+	MiRepository<MiChannelFavorite>;
+export type ChannelMutingRepository = Repository<MiChannelMuting> &
+	MiRepository<MiChannelMuting>;
 export type ClipsRepository = Repository<MiClip> & MiRepository<MiClip>;
-export type ClipNotesRepository = Repository<MiClipNote> & MiRepository<MiClipNote>;
-export type ClipFavoritesRepository = Repository<MiClipFavorite> & MiRepository<MiClipFavorite>;
-export type DriveFilesRepository = Repository<MiDriveFile> & MiRepository<MiDriveFile>;
-export type DriveFoldersRepository = Repository<MiDriveFolder> & MiRepository<MiDriveFolder>;
+export type ClipNotesRepository = Repository<MiClipNote> &
+	MiRepository<MiClipNote>;
+export type ClipFavoritesRepository = Repository<MiClipFavorite> &
+	MiRepository<MiClipFavorite>;
+export type DriveFilesRepository = Repository<MiDriveFile> &
+	MiRepository<MiDriveFile>;
+export type DriveFoldersRepository = Repository<MiDriveFolder> &
+	MiRepository<MiDriveFolder>;
 export type EmojisRepository = Repository<MiEmoji> & MiRepository<MiEmoji>;
-export type FollowingsRepository = Repository<MiFollowing> & MiRepository<MiFollowing>;
-export type FollowRequestsRepository = Repository<MiFollowRequest> & MiRepository<MiFollowRequest>;
-export type GalleryLikesRepository = Repository<MiGalleryLike> & MiRepository<MiGalleryLike>;
-export type GalleryPostsRepository = Repository<MiGalleryPost> & MiRepository<MiGalleryPost>;
-export type HashtagsRepository = Repository<MiHashtag> & MiRepository<MiHashtag>;
-export type InstancesRepository = Repository<MiInstance> & MiRepository<MiInstance>;
+export type FollowingsRepository = Repository<MiFollowing> &
+	MiRepository<MiFollowing>;
+export type FollowRequestsRepository = Repository<MiFollowRequest> &
+	MiRepository<MiFollowRequest>;
+export type GalleryLikesRepository = Repository<MiGalleryLike> &
+	MiRepository<MiGalleryLike>;
+export type GalleryPostsRepository = Repository<MiGalleryPost> &
+	MiRepository<MiGalleryPost>;
+export type HashtagsRepository = Repository<MiHashtag> &
+	MiRepository<MiHashtag>;
+export type InstancesRepository = Repository<MiInstance> &
+	MiRepository<MiInstance>;
 export type MetasRepository = Repository<MiMeta> & MiRepository<MiMeta>;
-export type ModerationLogsRepository = Repository<MiModerationLog> & MiRepository<MiModerationLog>;
+export type ModerationLogsRepository = Repository<MiModerationLog> &
+	MiRepository<MiModerationLog>;
 export type MutingsRepository = Repository<MiMuting> & MiRepository<MiMuting>;
-export type RenoteMutingsRepository = Repository<MiRenoteMuting> & MiRepository<MiRenoteMuting>;
+export type RenoteMutingsRepository = Repository<MiRenoteMuting> &
+	MiRepository<MiRenoteMuting>;
 export type NotesRepository = Repository<MiNote> & MiRepository<MiNote>;
-export type NoteDraftsRepository = Repository<MiNoteDraft> & MiRepository<MiNoteDraft>;
-export type NoteFavoritesRepository = Repository<MiNoteFavorite> & MiRepository<MiNoteFavorite>;
-export type NoteReactionsRepository = Repository<MiNoteReaction> & MiRepository<MiNoteReaction>;
-export type NoteThreadMutingsRepository = Repository<MiNoteThreadMuting> & MiRepository<MiNoteThreadMuting>;
+export type NoteDraftsRepository = Repository<MiNoteDraft> &
+	MiRepository<MiNoteDraft>;
+export type NoteFavoritesRepository = Repository<MiNoteFavorite> &
+	MiRepository<MiNoteFavorite>;
+export type NoteReactionsRepository = Repository<MiNoteReaction> &
+	MiRepository<MiNoteReaction>;
+export type NoteThreadMutingsRepository = Repository<MiNoteThreadMuting> &
+	MiRepository<MiNoteThreadMuting>;
 export type PagesRepository = Repository<MiPage> & MiRepository<MiPage>;
-export type PageLikesRepository = Repository<MiPageLike> & MiRepository<MiPageLike>;
-export type PasswordResetRequestsRepository = Repository<MiPasswordResetRequest> & MiRepository<MiPasswordResetRequest>;
+export type PageLikesRepository = Repository<MiPageLike> &
+	MiRepository<MiPageLike>;
+export type PasswordResetRequestsRepository =
+	Repository<MiPasswordResetRequest> & MiRepository<MiPasswordResetRequest>;
 export type PollsRepository = Repository<MiPoll> & MiRepository<MiPoll>;
-export type PollVotesRepository = Repository<MiPollVote> & MiRepository<MiPollVote>;
-export type PromoNotesRepository = Repository<MiPromoNote> & MiRepository<MiPromoNote>;
-export type PromoReadsRepository = Repository<MiPromoRead> & MiRepository<MiPromoRead>;
-export type RegistrationTicketsRepository = Repository<MiRegistrationTicket> & MiRepository<MiRegistrationTicket>;
-export type RegistryItemsRepository = Repository<MiRegistryItem> & MiRepository<MiRegistryItem>;
+export type PollVotesRepository = Repository<MiPollVote> &
+	MiRepository<MiPollVote>;
+export type PromoNotesRepository = Repository<MiPromoNote> &
+	MiRepository<MiPromoNote>;
+export type PromoReadsRepository = Repository<MiPromoRead> &
+	MiRepository<MiPromoRead>;
+export type RegistrationTicketsRepository = Repository<MiRegistrationTicket> &
+	MiRepository<MiRegistrationTicket>;
+export type RegistryItemsRepository = Repository<MiRegistryItem> &
+	MiRepository<MiRegistryItem>;
 export type RelaysRepository = Repository<MiRelay> & MiRepository<MiRelay>;
 export type SigninsRepository = Repository<MiSignin> & MiRepository<MiSignin>;
-export type SwSubscriptionsRepository = Repository<MiSwSubscription> & MiRepository<MiSwSubscription>;
-export type SystemAccountsRepository = Repository<MiSystemAccount> & MiRepository<MiSystemAccount>;
-export type UsedUsernamesRepository = Repository<MiUsedUsername> & MiRepository<MiUsedUsername>;
+export type SwSubscriptionsRepository = Repository<MiSwSubscription> &
+	MiRepository<MiSwSubscription>;
+export type SystemAccountsRepository = Repository<MiSystemAccount> &
+	MiRepository<MiSystemAccount>;
+export type UsedUsernamesRepository = Repository<MiUsedUsername> &
+	MiRepository<MiUsedUsername>;
 export type UsersRepository = Repository<MiUser> & MiRepository<MiUser>;
 export type UserIpsRepository = Repository<MiUserIp> & MiRepository<MiUserIp>;
-export type UserKeypairsRepository = Repository<MiUserKeypair> & MiRepository<MiUserKeypair>;
-export type UserListsRepository = Repository<MiUserList> & MiRepository<MiUserList>;
-export type UserListFavoritesRepository = Repository<MiUserListFavorite> & MiRepository<MiUserListFavorite>;
-export type UserListMembershipsRepository = Repository<MiUserListMembership> & MiRepository<MiUserListMembership>;
-export type UserNotePiningsRepository = Repository<MiUserNotePining> & MiRepository<MiUserNotePining>;
-export type UserPendingsRepository = Repository<MiUserPending> & MiRepository<MiUserPending>;
-export type UserProfilesRepository = Repository<MiUserProfile> & MiRepository<MiUserProfile>;
-export type UserPublickeysRepository = Repository<MiUserPublickey> & MiRepository<MiUserPublickey>;
-export type UserSecurityKeysRepository = Repository<MiUserSecurityKey> & MiRepository<MiUserSecurityKey>;
-export type WebhooksRepository = Repository<MiWebhook> & MiRepository<MiWebhook>;
-export type SystemWebhooksRepository = Repository<MiSystemWebhook> & MiRepository<MiWebhook>;
-export type ChannelsRepository = Repository<MiChannel> & MiRepository<MiChannel>;
-export type RetentionAggregationsRepository = Repository<MiRetentionAggregation> & MiRepository<MiRetentionAggregation>;
+export type UserKeypairsRepository = Repository<MiUserKeypair> &
+	MiRepository<MiUserKeypair>;
+export type UserListsRepository = Repository<MiUserList> &
+	MiRepository<MiUserList>;
+export type UserListFavoritesRepository = Repository<MiUserListFavorite> &
+	MiRepository<MiUserListFavorite>;
+export type UserListMembershipsRepository = Repository<MiUserListMembership> &
+	MiRepository<MiUserListMembership>;
+export type UserNotePiningsRepository = Repository<MiUserNotePining> &
+	MiRepository<MiUserNotePining>;
+export type UserPendingsRepository = Repository<MiUserPending> &
+	MiRepository<MiUserPending>;
+export type UserProfilesRepository = Repository<MiUserProfile> &
+	MiRepository<MiUserProfile>;
+export type UserPublickeysRepository = Repository<MiUserPublickey> &
+	MiRepository<MiUserPublickey>;
+export type UserSecurityKeysRepository = Repository<MiUserSecurityKey> &
+	MiRepository<MiUserSecurityKey>;
+export type WebhooksRepository = Repository<MiWebhook> &
+	MiRepository<MiWebhook>;
+export type SystemWebhooksRepository = Repository<MiSystemWebhook> &
+	MiRepository<MiWebhook>;
+export type ChannelsRepository = Repository<MiChannel> &
+	MiRepository<MiChannel>;
+export type RetentionAggregationsRepository =
+	Repository<MiRetentionAggregation> & MiRepository<MiRetentionAggregation>;
 export type RolesRepository = Repository<MiRole> & MiRepository<MiRole>;
-export type RoleAssignmentsRepository = Repository<MiRoleAssignment> & MiRepository<MiRoleAssignment>;
+export type RoleAssignmentsRepository = Repository<MiRoleAssignment> &
+	MiRepository<MiRoleAssignment>;
 export type FlashsRepository = Repository<MiFlash> & MiRepository<MiFlash>;
-export type FlashLikesRepository = Repository<MiFlashLike> & MiRepository<MiFlashLike>;
-export type UserMemoRepository = Repository<MiUserMemo> & MiRepository<MiUserMemo>;
-export type ChatMessagesRepository = Repository<MiChatMessage> & MiRepository<MiChatMessage>;
-export type ChatRoomsRepository = Repository<MiChatRoom> & MiRepository<MiChatRoom>;
-export type ChatRoomMembershipsRepository = Repository<MiChatRoomMembership> & MiRepository<MiChatRoomMembership>;
-export type ChatRoomInvitationsRepository = Repository<MiChatRoomInvitation> & MiRepository<MiChatRoomInvitation>;
-export type ChatApprovalsRepository = Repository<MiChatApproval> & MiRepository<MiChatApproval>;
-export type BubbleGameRecordsRepository = Repository<MiBubbleGameRecord> & MiRepository<MiBubbleGameRecord>;
-export type ReversiGamesRepository = Repository<MiReversiGame> & MiRepository<MiReversiGame>;
+export type FlashLikesRepository = Repository<MiFlashLike> &
+	MiRepository<MiFlashLike>;
+export type UserMemoRepository = Repository<MiUserMemo> &
+	MiRepository<MiUserMemo>;
+export type ChatMessagesRepository = Repository<MiChatMessage> &
+	MiRepository<MiChatMessage>;
+export type ChatRoomsRepository = Repository<MiChatRoom> &
+	MiRepository<MiChatRoom>;
+export type ChatRoomMembershipsRepository = Repository<MiChatRoomMembership> &
+	MiRepository<MiChatRoomMembership>;
+export type ChatRoomInvitationsRepository = Repository<MiChatRoomInvitation> &
+	MiRepository<MiChatRoomInvitation>;
+export type ChatApprovalsRepository = Repository<MiChatApproval> &
+	MiRepository<MiChatApproval>;
+export type BubbleGameRecordsRepository = Repository<MiBubbleGameRecord> &
+	MiRepository<MiBubbleGameRecord>;
+export type ReversiGamesRepository = Repository<MiReversiGame> &
+	MiRepository<MiReversiGame>;
+
+export type StationsRepository = Repository<RakuStationBase> &
+	MiRepository<RakuStationBase>;
+export type StationFavoritesRepository = Repository<RakuStationFavorite> &
+	MiRepository<RakuStationFavorite>;

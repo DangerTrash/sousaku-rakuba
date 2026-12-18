@@ -448,3 +448,20 @@ export * as 'chat/rooms/invitations/outbox' from './endpoints/chat/rooms/invitat
 export * as 'chat/history' from './endpoints/chat/history.js';
 export * as 'chat/read-all' from './endpoints/chat/read-all.js';
 export * as 'v2/admin/emoji/list' from './endpoints/v2/admin/emoji/list.js';
+
+export * as 'stations/create' from './endpoints/stations/create.js';
+//export * as 'stations/favorite' from './endpoints/channels/favorite.js';
+//export * as 'stations/featured' from './endpoints/channels/featured.js';
+//export * as 'stations/follow' from './endpoints/channels/follow.js';
+//export * as 'stations/followed' from './endpoints/channels/followed.js';
+//export * as 'stations/my-favorites' from './endpoints/channels/my-favorites.js';
+export * as 'stations/owned' from './endpoints/stations/owned.js';
+//export * as 'stations/search' from './endpoints/channels/search.js';
+//export * as 'stations/show' from './endpoints/channels/show.js';
+//export * as 'stations/timeline' from './endpoints/channels/timeline.js';
+//export * as 'stations/unfavorite' from './endpoints/channels/unfavorite.js';
+//export * as 'stations/unfollow' from './endpoints/channels/unfollow.js';
+//export * as 'stations/update' from './endpoints/channels/update.js';
+//export * as 'stations/mute/create' from './endpoints/channels/mute/create.js';
+//export * as 'stations/mute/delete' from './endpoints/channels/mute/delete.js';
+//export * as 'stations/mute/list' from './endpoints/channels/mute/list.js';
