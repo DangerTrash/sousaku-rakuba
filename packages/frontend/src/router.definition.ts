@@ -763,11 +763,13 @@ export const ROUTE_DEF = [
 		component: page(() => import('@/pages/debug.vue')),
 		loginRequired: false,
 	},
+	/*
 	{
 		path: '/stations',
 		component: page(() => import('@/pages/stations/stations.vue')),
 		loginRequired: false,
 	},
+	*/
 	{
 		// テスト用リダイレクト設定。ログイン中ユーザのプロフィールにリダイレクトする
 		path: '/redirect-test',
