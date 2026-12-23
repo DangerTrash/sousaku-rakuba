@@ -771,6 +771,11 @@ export const ROUTE_DEF = [
 	},
 	*/
 	{
+		path: '/opus',
+		component: page(() => import('@/pages/err/soon.vue')),
+		loginRequired: false,
+	},
+	{
 		// テスト用リダイレクト設定。ログイン中ユーザのプロフィールにリダイレクトする
 		path: '/redirect-test',
 		redirect: $i ? `@${$i.username}` : '/',

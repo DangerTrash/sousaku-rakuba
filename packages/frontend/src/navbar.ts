@@ -127,10 +127,17 @@ export const navbarItemDef = reactive<{
 		icon: 'ti ti-device-tv',
 		to: '/channels',
 	},
+	/*
 	stations: {
-		title: 'unko',
+		title: 'station',
 		icon: 'ti ti-device-tv',
 		to: '/stations',
+	},
+	*/
+	opus: {
+		title: 'Opus',
+		icon: 'ti ti-matchstick',
+		to: '/opus',
 	},
 	chat: {
 		title: i18n.ts.directMessage_short,

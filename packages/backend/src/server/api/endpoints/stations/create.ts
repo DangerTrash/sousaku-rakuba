@@ -83,7 +83,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-
 			const station = await this.stationsRepository.insertOne({
 				id: this.idService.gen(),
 				codeName: ps.codeName,
-				ownerId: me.id,
+				ownerId: 'unko',
 			} as RakuStationBase);
 
 			return await this.stationEntityService.pack(station, me);

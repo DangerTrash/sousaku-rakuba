@@ -13497,4 +13497,12 @@ export interface Locale extends ILocale {
          */
         "mfm": string;
     };
+    /**
+     * Opus
+     */
+    "opus": string;
+    /**
+     * Coming soon!
+     */
+    "comingsoon": string;
 }
