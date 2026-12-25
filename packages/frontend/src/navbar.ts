@@ -101,6 +101,7 @@ export const navbarItemDef = reactive<{
 		show: computed(() => $i != null),
 		to: '/my/favorites',
 	},
+	/*
 	pages: {
 		title: i18n.ts.pages,
 		icon: 'ti ti-news',
@@ -111,6 +112,7 @@ export const navbarItemDef = reactive<{
 		icon: 'ti ti-player-play',
 		to: '/play',
 	},
+	*/
 	gallery: {
 		title: i18n.ts.gallery,
 		icon: 'ti ti-icons',
@@ -122,12 +124,12 @@ export const navbarItemDef = reactive<{
 		show: computed(() => $i != null),
 		to: '/my/clips',
 	},
+	/*
 	channels: {
 		title: i18n.ts.channel,
 		icon: 'ti ti-device-tv',
 		to: '/channels',
 	},
-	/*
 	stations: {
 		title: 'station',
 		icon: 'ti ti-device-tv',
@@ -139,6 +141,7 @@ export const navbarItemDef = reactive<{
 		icon: 'ti ti-matchstick',
 		to: '/opus',
 	},
+	/*
 	chat: {
 		title: i18n.ts.directMessage_short,
 		icon: 'ti ti-messages',
@@ -148,17 +151,20 @@ export const navbarItemDef = reactive<{
 		),
 		indicated: computed(() => $i != null && $i.hasUnreadChatMessages),
 	},
+	*/
 	achievements: {
 		title: i18n.ts.achievements,
 		icon: 'ti ti-medal',
 		show: computed(() => $i != null),
 		to: '/my/achievements',
 	},
+	/*
 	games: {
 		title: 'Misskey Games',
 		icon: 'ti ti-device-gamepad',
 		to: '/games',
 	},
+	*/
 	ui: {
 		title: i18n.ts.switchUi,
 		icon: 'ti ti-devices',

@@ -376,6 +376,7 @@ export const ROUTE_DEF = [
 		path: '/tags/:tag',
 		component: page(() => import('@/pages/tag.vue')),
 	},
+	/*
 	{
 		path: '/pages/new',
 		component: page(() => import('@/pages/page-editor/page-editor.vue')),
@@ -408,6 +409,7 @@ export const ROUTE_DEF = [
 		path: '/play',
 		component: page(() => import('@/pages/flash/flash-index.vue')),
 	},
+	*/
 	{
 		path: '/gallery/:postId/edit',
 		component: page(() => import('@/pages/gallery/edit.vue')),
@@ -426,24 +428,26 @@ export const ROUTE_DEF = [
 		path: '/gallery',
 		component: page(() => import('@/pages/gallery/index.vue')),
 	},
+	/*
 	{
 		path: '/channels/:channelId/edit',
-		component: page(() => import('@/pages/channel-editor.vue')),
+		component: page(() => import('@/pages/err/soon.vue')),
 		loginRequired: true,
 	},
 	{
 		path: '/channels/new',
-		component: page(() => import('@/pages/channel-editor.vue')),
+		component: page(() => import('@/pages/err/soon.vue')),
 		loginRequired: true,
 	},
 	{
 		path: '/channels/:channelId',
-		component: page(() => import('@/pages/channel.vue')),
+		component: page(() => import('@/pages/err/soon.vue')),
 	},
 	{
 		path: '/channels',
-		component: page(() => import('@/pages/channels.vue')),
+		component: page(() => import('@/pages/err/soon.vue')),
 	},
+	*/
 	{
 		path: '/custom-emojis-manager',
 		component: page(() => import('@/pages/custom-emojis-manager.vue')),
@@ -733,6 +737,7 @@ export const ROUTE_DEF = [
 		component: page(() => import('@/pages/clicker.vue')),
 		loginRequired: true,
 	},
+	/*
 	{
 		path: '/games',
 		component: page(() => import('@/pages/games.vue')),
@@ -753,6 +758,7 @@ export const ROUTE_DEF = [
 		component: page(() => import('@/pages/reversi/game.vue')),
 		loginRequired: false,
 	},
+	*/
 	{
 		path: '/qr',
 		component: page(() => import('@/pages/qr.vue')),
@@ -772,7 +778,7 @@ export const ROUTE_DEF = [
 	*/
 	{
 		path: '/opus',
-		component: page(() => import('@/pages/err/soon.vue')),
+		component: page(() => import('@/pages/opus/opus.vue')),
 		loginRequired: false,
 	},
 	{

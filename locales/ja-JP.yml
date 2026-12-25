@@ -2011,10 +2011,10 @@ _achievements:
       title: "宝探し"
       description: "隠されたお宝を発見した"
     _client30min:
-      title: "ひとやすみ"
+      title: "洛場見過ぎじゃない？ちゃんと作業してる？"
       description: "クライアントを起動してから30分以上経過した"
     _client60min:
-      title: "Misskeyの見すぎ"
+      title: "多分作業してるんだよね？"
       description: "クライアントを起動してから60分以上経過した"
     _noteDeletedWithin1min:
       title: "いまのなし"

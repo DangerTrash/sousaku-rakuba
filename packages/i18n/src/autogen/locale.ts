@@ -7786,7 +7786,7 @@ export interface Locale extends ILocale {
             };
             "_client30min": {
                 /**
-                 * ひとやすみ
+                 * 洛場見過ぎじゃない？ちゃんと作業してる？
                  */
                 "title": string;
                 /**
@@ -7796,7 +7796,7 @@ export interface Locale extends ILocale {
             };
             "_client60min": {
                 /**
-                 * Misskeyの見すぎ
+                 * 多分作業してるんだよね？
                  */
                 "title": string;
                 /**
